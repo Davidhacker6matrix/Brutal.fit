@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRUTAL FIT - Neo-Brutalist Workout Generator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <style id="app-style">
+    :root {
+      --primary-color: #FF3B30;
+      --secondary-color: #FFCC00;
+      --background-color: #f5f5f5;
+      --border-color: #000000;
+      --text-color: #000000;
+      --border-thickness: 4px;
+    }
+    
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    
+    .neo-container {
+      border: var(--border-thickness) solid var(--border-color);
+      border-radius: 4px;
+      box-shadow: 6px 6px 0 var(--border-color);
+      background-color: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 1.5rem;
+    }
+    
+    .neo-container:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--border-color);
+    }
+    
+    .neo-button {
+      border: var(--border-thickness) solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--border-color);
+      transition: transform 0.2s, box-shadow 0.2s;
+      background-color: var(--primary-color);
+      color: white;
+      letter-spacing: 0.05em;
+    }
+    
+    .neo-button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--border-color);
+    }
+    
+    .neo-button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--border-color);
+    }
+
+    .neo-button-secondary {
+      background-color: var(--secondary-color);
+      color: black;
+    }
+    
+    .neo-button-outline {
+      background-color: white;
+      color: var(--text-color);
+    }
+    
+    .neo-input {
+      border: var(--border-thickness) solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.75rem;
+      font-size: 1.1rem;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    
+    .neo-label {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    
+    .neo-radio-group, .neo-checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .neo-radio-button, .neo-checkbox {
+      position: relative;
+    }
+    
+    .neo-radio-button input[type="radio"],
+    .neo-checkbox input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .neo-radio-button label {
+      display: block;
+      padding: 1rem 1.5rem;
+      border: var(--border-thickness) solid var(--border-color);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 4px 4px 0 var(--border-color);
+      background-color: white;
+      font-weight: bold;
+      min-width: 140px;
+      text-align: center;
+    }
+    
+    .neo-radio-button input[type="radio"]:checked + label {
+      background-color: var(--primary-color);
+      color: white;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--border-color);
+    }
+    
+    .neo-checkbox label {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border: var(--border-thickness) solid var(--border-color);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 4px 4px 0 var(--border-color);
+      background-color: white;
+      font-weight: bold;
+    }
+    
+    .neo-checkbox input[type="checkbox"]:checked + label {
+      background-color: var(--secondary-color);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--border-color);
+    }
+    
+    .duration-selector {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .duration-option {
+      flex: 1;
+    }
+    
+    .neo-toggle {
+      display: flex;
+      background-color: white;
+      border: var(--border-thickness) solid var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+      width: fit-content;
+      margin-bottom: 2rem;
+    }
+    
+    .neo-toggle-option {
+      padding: 0.75rem 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    
+    .neo-toggle-option.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .exercise-card {
+      border: var(--border-thickness) solid var(--border-color);
+      border-radius: 4px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background-color: white;
+      box-shadow: 4px 4px 0 var(--border-color);
+    }
+    
+    .exercise-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .exercise-instructions {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      margin-top: 0;
+    }
+    
+    .exercise-instructions.expanded {
+      max-height: 300px;
+      margin-top: 1rem;
+    }
+
+    .exercise-video {
+      border: var(--border-thickness) solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 4px 4px 0 var(--border-color);
+      background: #fff;
+      overflow: hidden;
+      margin-top: 1rem;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .exercise-video iframe {
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      height: 220px;
+      background: #000;
+      display: block;
+    }
+    
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: white;
+      border-top: var(--border-thickness) solid var(--border-color);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-around;
+      z-index: 100;
+    }
+    
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 300px;
+      height: 100%;
+      background-color: white;
+      border-left: var(--border-thickness) solid var(--border-color);
+      z-index: 1000;
+      transition: right 0.3s ease;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+    
+    .sidebar.open {
+      right: 0;
+    }
+    
+    .sidebar-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+    
+    .sidebar-backdrop.open {
+      display: block;
+    }
+    
+    .routine-item {
+      border: var(--border-thickness) solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.75rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    
+    .routine-item:hover {
+      background-color: var(--secondary-color);
+    }
+    
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1100;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0s linear 0.25s, opacity 0.25s 0s;
+    }
+    
+    .modal.open {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0s;
+    }
+    
+    .modal-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+    
+    .modal-content {
+      position: relative;
+      width: 90%;
+      max-width: 500px;
+      background-color: white;
+      padding: 2rem;
+      border: var(--border-thickness) solid var(--border-color);
+      border-radius: 4px;
+      box-shadow: 8px 8px 0 var(--border-color);
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    .loading-spinner {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      border: 5px solid var(--border-color);
+      border-radius: 50%;
+      border-top-color: var(--primary-color);
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .app-section {
+      display: none;
+      padding: 1.5rem;
+    }
+    
+    .app-section.active {
+      display: block;
+    }
+    
+    .section-heading {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+    
+    .exercise-icon {
+      font-size: 1.5rem;
+      margin-right: 0.5rem;
+    }
+    
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .calendar-day {
+      border: 2px solid var(--border-color);
+      padding: 0.5rem;
+      min-height: 80px;
+      cursor: pointer;
+    }
+    
+    .calendar-day:hover {
+      background-color: var(--secondary-color);
+    }
+    
+    .calendar-day.has-workout {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .calendar-weekday {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .day-number {
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    #loadingOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      display: none;
+    }
+    
+    .loading-text {
+      margin-top: 1rem;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .error-message {
+      color: var(--primary-color);
+      font-weight: bold;
+      padding: 1rem;
+      border: var(--border-thickness) solid var(--primary-color);
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .app-header {
+      background-color: white;
+      border-bottom: var(--border-thickness) solid var(--border-color);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 640px) {
+      .neo-radio-group, .neo-checkbox-group {
+        flex-direction: column;
+      }
+      
+      .neo-radio-button label, .neo-checkbox label {
+        width: 100%;
+      }
+      
+      .duration-selector {
+        flex-direction: column;
+      }
+      
+      .app-container {
+        padding: 1rem;
+      }
+      
+      .section-heading {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-header">
+    <div class="app-logo">BRUTAL FIT</div>
+    <button id="menuButton" class="neo-button neo-button-outline" style="padding: 0.5rem 1rem;">
+      <i class="fas fa-dumbbell"></i> MY ROUTINES
+    </button>
+  </div>
+
+  <div class="app-container">
+    <!-- Home Screen - Form Section -->
+    <section id="formSection" class="app-section active">
+      <h1 class="section-heading">CREATE YOUR <br>BRUTAL WORKOUT</h1>
+      <div class="neo-container p-6">
+        <form id="workoutForm">
+          <div class="mb-6">
+            <label class="neo-label">WHAT'S YOUR GOAL?</label>
+            <div class="neo-radio-group">
+              <div class="neo-radio-button">
+                <input type="radio" id="goal1" name="goal" value="Flexibility" checked>
+                <label for="goal1">FLEXIBILITY</label>
+              </div>
+              <div class="neo-radio-button">
+                <input type="radio" id="goal2" name="goal" value="Muscle Gain">
+                <label for="goal2">MUSCLE GAIN</label>
+              </div>
+              <div class="neo-radio-button">
+                <input type="radio" id="goal3" name="goal" value="Weight Loss">
+                <label for="goal3">WEIGHT LOSS</label>
+              </div>
+              <div class="neo-radio-button">
+                <input type="radio" id="goal4" name="goal" value="Endurance">
+                <label for="goal4">ENDURANCE</label>
+              </div>
+              <div class="neo-radio-button">
+                <input type="radio" id="goal5" name="goal" value="General Fitness">
+                <label for="goal5">GENERAL FITNESS</label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <label class="neo-label">INTENSITY LEVEL</label>
+            <div class="neo-toggle">
+              <div class="neo-toggle-option active" data-value="Low">LOW</div>
+              <div class="neo-toggle-option" data-value="Medium">MEDIUM</div>
+            </div>
+            <input type="hidden" name="intensity" id="intensityInput" value="Low">
+          </div>
+          
+          <div class="mb-6">
+            <label class="neo-label">AVAILABLE EQUIPMENT</label>
+            <div class="neo-checkbox-group">
+              <div class="neo-checkbox">
+                <input type="checkbox" id="equipment1" name="equipment" value="Bodyweight" checked>
+                <label for="equipment1"><i class="fas fa-user exercise-icon"></i> BODYWEIGHT</label>
+              </div>
+              <div class="neo-checkbox">
+                <input type="checkbox" id="equipment2" name="equipment" value="Dumbbells">
+                <label for="equipment2"><i class="fas fa-dumbbell exercise-icon"></i> DUMBBELLS</label>
+              </div>
+              <div class="neo-checkbox">
+                <input type="checkbox" id="equipment3" name="equipment" value="Barbells">
+                <label for="equipment3"><i class="fas fa-weight-hanging exercise-icon"></i> BARBELLS</label>
+              </div>
+              <div class="neo-checkbox">
+                <input type="checkbox" id="equipment4" name="equipment" value="Resistance Bands">
+                <label for="equipment4"><i class="fas fa-tape exercise-icon"></i> RESISTANCE BANDS</label>
+              </div>
+              <div class="neo-checkbox">
+                <input type="checkbox" id="equipment5" name="equipment" value="Kettlebells">
+                <label for="equipment5"><i class="fas fa-bell exercise-icon"></i> KETTLEBELLS</label>
+              </div>
+              <div class="neo-checkbox">
+                <input type="checkbox" id="equipment6" name="equipment" value="Cardio Machines">
+                <label for="equipment6"><i class="fas fa-running exercise-icon"></i> CARDIO MACHINES</label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <label class="neo-label">WORKOUT DURATION</label>
+            <div class="neo-radio-group">
+              <div class="neo-radio-button">
+                <input type="radio" id="duration1" name="duration" value="15-30" checked>
+                <label for="duration1">15-30 MIN</label>
+              </div>
+              <div class="neo-radio-button">
+                <input type="radio" id="duration2" name="duration" value="45-60">
+                <label for="duration2">45-60 MIN</label>
+              </div>
+              <div class="neo-radio-button">
+                <input type="radio" id="duration3" name="duration" value="60+">
+                <label for="duration3">60+ MIN</label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="error-message" id="formError">
+            Please select at least one type of equipment.
+          </div>
+          
+          <button type="submit" class="neo-button w-full text-xl py-4">
+            <i class="fas fa-bolt"></i> GENERATE BRUTAL ROUTINE
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Routine Display Section -->
+    <section id="routineSection" class="app-section">
+      <div class="flex justify-between items-center">
+        <h1 class="section-heading">YOUR BRUTAL ROUTINE</h1>
+        <button id="backToForm" class="neo-button neo-button-outline">
+          <i class="fas fa-arrow-left"></i> BACK
+        </button>
+      </div>
+      
+      <div class="neo-container p-6">
+        <div class="routine-header mb-6">
+          <h2 id="routineName" class="text-2xl font-bold mb-2">Flexibility Workout</h2>
+          <div class="routine-meta flex flex-wrap gap-3">
+            <span class="neo-chip bg-white border-2 border-black px-3 py-1 rounded font-bold text-sm">
+              <i class="fas fa-target"></i> <span id="routineGoal">Flexibility</span>
+            </span>
+            <span class="neo-chip bg-white border-2 border-black px-3 py-1 rounded font-bold text-sm">
+              <i class="fas fa-fire"></i> <span id="routineIntensity">Low Intensity</span>
+            </span>
+            <span class="neo-chip bg-white border-2 border-black px-3 py-1 rounded font-bold text-sm">
+              <i class="fas fa-clock"></i> <span id="routineDuration">15-30 min</span>
+            </span>
+          </div>
+        </div>
+
+        <div id="exerciseList" class="exercises-container mb-6">
+          <!-- Exercise cards will be added here -->
+        </div>
+        
+        <div class="error-message" id="routineError">
+          Could not generate a routine with the selected options. Please try again.
+        </div>
+      </div>
+      
+      <div class="footer-bar">
+        <button id="saveRoutineBtn" class="neo-button">
+          <i class="fas fa-save"></i> SAVE ROUTINE
+        </button>
+        <button id="scheduleWorkoutBtn" class="neo-button neo-button-secondary">
+          <i class="fas fa-calendar"></i> SCHEDULE WORKOUT
+        </button>
+      </div>
+    </section>
+
+    <!-- Calendar/Schedule Section -->
+    <section id="calendarSection" class="app-section">
+      <div class="flex justify-between items-center">
+        <h1 class="section-heading">WORKOUT SCHEDULE</h1>
+        <button id="backToRoutine" class="neo-button neo-button-outline">
+          <i class="fas fa-arrow-left"></i> BACK
+        </button>
+      </div>
+      
+      <div class="neo-container p-6">
+        <div class="calendar-header flex justify-between items-center mb-4">
+          <button class="neo-button neo-button-outline" id="prevMonth">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <h2 id="currentMonth" class="text-xl font-bold">January 2025</h2>
+          <button class="neo-button neo-button-outline" id="nextMonth">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        
+        <div class="calendar-weekdays calendar-grid">
+          <div class="calendar-weekday">SUN</div>
+          <div class="calendar-weekday">MON</div>
+          <div class="calendar-weekday">TUE</div>
+          <div class="calendar-weekday">WED</div>
+          <div class="calendar-weekday">THU</div>
+          <div class="calendar-weekday">FRI</div>
+          <div class="calendar-weekday">SAT</div>
+        </div>
+        
+        <div class="calendar-days calendar-grid" id="calendarDays">
+          <!-- Calendar days will be added here -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Sidebar for Saved Routines -->
+  <div class="sidebar" id="routinesSidebar">
+    <h2 class="text-2xl font-bold mb-4">MY SAVED ROUTINES</h2>
+    <div id="savedRoutinesList">
+      <!-- Saved routines will be listed here -->
+      <div class="empty-state text-center py-8">
+        <i class="fas fa-dumbbell text-4xl mb-3 text-gray-400"></i>
+        <p>No saved routines yet</p>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Schedule Workout Modal -->
+  <div class="modal" id="scheduleModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-close" id="closeScheduleModal">×</div>
+      <h2 class="text-2xl font-bold mb-4">Schedule Workout</h2>
+      <form id="scheduleForm">
+        <div class="mb-4">
+          <label class="neo-label">Selected Date</label>
+          <input type="text" id="selectedDate" class="neo-input" readonly>
+        </div>
+        <div class="mb-4">
+          <label class="neo-label">Choose Routine</label>
+          <select id="routineSelect" class="neo-input">
+            <option value="">Select a saved routine</option>
+            <!-- Saved routines will be added here -->
+          </select>
+        </div>
+        <div class="mb-4">
+          <label class="neo-label">Reminder Time</label>
+          <input type="time" id="reminderTime" class="neo-input">
+        </div>
+        <button type="submit" class="neo-button w-full">SCHEDULE IT</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Save Routine Modal -->
+  <div class="modal" id="saveRoutineModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-close" id="closeSaveModal">×</div>
+      <h2 class="text-2xl font-bold mb-4">Save Your Routine</h2>
+      <form id="saveRoutineForm">
+        <div class="mb-4">
+          <label class="neo-label">Routine Name</label>
+          <input type="text" id="newRoutineName" class="neo-input" placeholder="e.g., Monday Morning Flexibility">
+        </div>
+        <button type="submit" class="neo-button w-full">SAVE</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">GENERATING YOUR BRUTAL WORKOUT...</div>
+  </div>
+
+  <script id="app-script">
+    // DOM Elements
+    const formSection = document.getElementById('formSection');
+    const routineSection = document.getElementById('routineSection');
+    const calendarSection = document.getElementById('calendarSection');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const workoutForm = document.getElementById('workoutForm');
+    const formError = document.getElementById('formError');
+    const routineError = document.getElementById('routineError');
+    const exerciseList = document.getElementById('exerciseList');
+    const routineName = document.getElementById('routineName');
+    const routineGoal = document.getElementById('routineGoal');
+    const routineIntensity = document.getElementById('routineIntensity');
+    const routineDuration = document.getElementById('routineDuration');
+    const backToForm = document.getElementById('backToForm');
+    const backToRoutine = document.getElementById('backToRoutine');
+    const menuButton = document.getElementById('menuButton');
+    const routinesSidebar = document.getElementById('routinesSidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const saveRoutineBtn = document.getElementById('saveRoutineBtn');
+    const scheduleWorkoutBtn = document.getElementById('scheduleWorkoutBtn');
+    const saveRoutineModal = document.getElementById('saveRoutineModal');
+    const closeSaveModal = document.getElementById('closeSaveModal');
+    const saveRoutineForm = document.getElementById('saveRoutineForm');
+    const newRoutineName = document.getElementById('newRoutineName');
+    const savedRoutinesList = document.getElementById('savedRoutinesList');
+    const scheduleModal = document.getElementById('scheduleModal');
+    const closeScheduleModal = document.getElementById('closeScheduleModal');
+    const scheduleForm = document.getElementById('scheduleForm');
+    const selectedDate = document.getElementById('selectedDate');
+    const routineSelect = document.getElementById('routineSelect');
+    const calendarDays = document.getElementById('calendarDays');
+    const currentMonthElement = document.getElementById('currentMonth');
+    const prevMonth = document.getElementById('prevMonth');
+    const nextMonth = document.getElementById('nextMonth');
+
+    // Intensity Toggle
+    const intensityOptions = document.querySelectorAll('.neo-toggle-option');
+    const intensityInput = document.getElementById('intensityInput');
+
+    intensityOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        intensityOptions.forEach(opt => opt.classList.remove('active'));
+        option.classList.add('active');
+        intensityInput.value = option.dataset.value;
+      });
+    });
+
+    // Form Submission
+    workoutForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get selected equipment
+      const selectedEquipment = Array.from(document.querySelectorAll('input[name="equipment"]:checked'))
+        .map(input => input.value);
+      
+      // Validate form
+      if (selectedEquipment.length === 0) {
+        formError.style.display = 'block';
+        return;
+      }
+      
+      formError.style.display = 'none';
+      
+      // Show loading overlay
+      loadingOverlay.style.display = 'flex';
+      
+      // Get form data
+      const formData = {
+        goal: document.querySelector('input[name="goal"]:checked').value,
+        intensity: intensityInput.value,
+        equipment: selectedEquipment,
+        duration: document.querySelector('input[name="duration"]:checked').value
+      };
+      
+      // Simulate API call
+      setTimeout(() => {
+        generateWorkoutRoutine(formData);
+      }, 1500);
+    });
+
+    function generateWorkoutRoutine(formData) {
+      // This would be replaced with a real API call in the final implementation
+      // For the prototype, we'll generate static sample data based on the form inputs
+      
+      // Set routine metadata
+      routineGoal.textContent = formData.goal;
+      routineIntensity.textContent = `${formData.intensity} Intensity`;
+      routineDuration.textContent = `${formData.duration} min`;
+      routineName.textContent = `${formData.goal} Workout`;
+      
+      // Generate sample exercises based on goal and equipment
+      let exercises = [];
+      
+      switch(formData.goal) {
+        case 'Flexibility':
+          exercises = [
+            {
+              name: 'Dynamic Hamstring Stretch',
+              icon: 'fa-walking',
+              sets: '2',
+              reps: '10 each leg',
+              rest: '15 sec',
+              instructions: 'Stand on one leg, swing the other leg forward and backward in a controlled motion. Keep your core engaged and back straight.',
+              video: '/video/video 4.mp4'
+            },
+            {
+              name: 'Deep Squat Hold',
+              icon: 'fa-chevron-down',
+              sets: '3',
+              reps: '30 sec hold',
+              rest: '20 sec',
+              instructions: 'Lower into a deep squat position with feet shoulder-width apart. Keep your chest up and heels on the ground.',
+              video: '/video/video 2.mp4'
+            },
+            {
+              name: 'Downward Dog',
+              icon: 'fa-dog',
+              sets: '3',
+              reps: '45 sec hold',
+              rest: '20 sec',
+              instructions: 'Start in a plank position, then push your hips up and back to form an inverted V shape. Press heels toward the floor for a deeper stretch.',
+              video: '/video/video 3.mp4'
+            }
+          ];
+          break;
+        case 'Muscle Gain':
+          exercises = [
+            {
+              name: 'Push-ups',
+              icon: 'fa-arrow-down',
+              sets: '4',
+              reps: '10-12',
+              rest: '60 sec',
+              instructions: 'Start in a plank position, lower your body until your chest almost touches the floor, then push back up.',
+              video: '/video/video 6.mp4'
+            },
+            {
+              name: 'Bodyweight Squats',
+              icon: 'fa-chevron-down',
+              sets: '4',
+              reps: '15',
+              rest: '60 sec',
+              instructions: 'Stand with feet shoulder-width apart, lower your body by bending your knees while keeping your back straight.',
+              video: '/video/video 7.mp4'
+            },
+            {
+              name: 'Pull-ups',
+              icon: 'fa-arrow-up',
+              sets: '3',
+              reps: '8-10',
+              rest: '90 sec',
+              instructions: 'Hang from a bar with palms facing away from you, pull your body up until your chin clears the bar.',
+              video: 'video/video 8.mp4'
+            }
+          ];
+          break;
+        case 'Weight Loss':
+          exercises = [
+            {
+              name: 'Mountain Climbers',
+              icon: 'fa-mountain',
+              sets: '3',
+              reps: '30 sec',
+              rest: '20 sec',
+              instructions: 'Start in a plank position, alternate bringing your knees toward your chest in a running motion.',
+              video: '/video/video 9.mp4'
+            },
+            {
+              name: 'Jumping Jacks',
+              icon: 'fa-user',
+              sets: '3',
+              reps: '45 sec',
+              rest: '15 sec',
+              instructions: 'Start with feet together and arms at your sides, jump to a position with legs apart and arms overhead.',
+              video: 'video/video 10.mp4'
+            },
+            {
+              name: 'Burpees',
+              icon: 'fa-arrow-down',
+              sets: '3',
+              reps: '12',
+              rest: '30 sec',
+              instructions: 'Begin standing, drop into a squat position, kick feet back into a plank, perform a push-up, jump feet back to squat, and explode upward with a jump.',
+              video: 'video/video 11.mp4'
+            }
+          ];
+          break;
+        case 'Endurance':
+          exercises = [
+            {
+              name: 'High Knees',
+              icon: 'fa-running',
+              sets: '4',
+              reps: '45 sec',
+              rest: '15 sec',
+              instructions: 'Run in place, bringing your knees up to waist level while pumping your arms.',
+              video: 'video/video 12.mp4'
+            },
+            {
+              name: 'Plank',
+              icon: 'fa-minus',
+              sets: '3',
+              reps: '60 sec hold',
+              rest: '30 sec',
+              instructions: 'Hold a forearm plank position with your body in a straight line from head to heels.',
+              video: 'video/video 13.mp4'
+            },
+            {
+              name: 'Jump Rope',
+              icon: 'fa-sync',
+              sets: '4',
+              reps: '60 sec',
+              rest: '20 sec',
+              instructions: 'Jump rope at a steady pace, keeping your core engaged and landing softly on the balls of your feet.',
+              video: 'video/video 14.mp4'
+            }
+          ];
+          break;
+        case 'General Fitness':
+          exercises = [
+            {
+              name: 'Jumping Jacks',
+              icon: 'fa-user',
+              sets: '3',
+              reps: '30 sec',
+              rest: '15 sec',
+              instructions: 'Start with feet together and arms at your sides, jump to a position with legs apart and arms overhead.',
+              video: 'video/video 10.mp4'
+            },
+            {
+              name: 'Push-ups',
+              icon: 'fa-arrow-down',
+              sets: '3',
+              reps: '10',
+              rest: '30 sec',
+              instructions: 'Start in a plank position, lower your body until your chest almost touches the floor, then push back up.',
+              video: 'video/video 6.mp4'
+            },
+            {
+              name: 'Bodyweight Squats',
+              icon: 'fa-chevron-down',
+              sets: '3',
+              reps: '15',
+              rest: '30 sec',
+              instructions: 'Stand with feet shoulder-width apart, lower your body by bending your knees while keeping your back straight.',
+              video: '/video/video 7.mp4'
+            }
+          ];
+          break;
+      }
+      
+      // Render exercises
+      exerciseList.innerHTML = '';
+      exercises.forEach((exercise, index) => {
+        const exerciseCard = document.createElement('div');
+        exerciseCard.className = 'exercise-card';
+        let videoHtml = '';
+        if (exercise.video && (exercise.video.endsWith('.mp4') || exercise.video.endsWith('.webm') || exercise.video.endsWith('.ogg'))) {
+          videoHtml = `<video width="100%" height="220" controls class="w-full rounded-lg" style="background:#000;">
+            <source src="${exercise.video}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>`;
+        } else if (exercise.video) {
+          videoHtml = `<iframe width="100%" height="220" src="${exercise.video}" title="Tutorial video for ${exercise.name}" frameborder="0" allowfullscreen></iframe>`;
+        }
+        exerciseCard.innerHTML = `
+          <div class="exercise-details">
+            <div>
+              <h3 class="text-xl font-bold">
+                <i class="fas ${exercise.icon} exercise-icon"></i>
+                ${exercise.name}
+              </h3>
+              <div class="exercise-meta flex gap-4 mt-2">
+                <span><strong>Sets:</strong> ${exercise.sets}</span>
+                <span><strong>Reps:</strong> ${exercise.reps}</span>
+                <span><strong>Rest:</strong> ${exercise.rest}</span>
+              </div>
+            </div>
+            <button class="instruction-toggle neo-button neo-button-outline" data-index="${index}">
+              <i class="fas fa-chevron-down"></i>
+            </button>
+          </div>
+          <div class="exercise-instructions" id="instructions-${index}">
+            ${exercise.instructions}
+          </div>
+          <div class="exercise-video mt-4">
+            ${videoHtml}
+          </div>
+        `;
+        exerciseList.appendChild(exerciseCard);
+      });
+      
+      // Add event listeners for instructions toggle
+      document.querySelectorAll('.instruction-toggle').forEach(button => {
+        button.addEventListener('click', function() {
+          const index = this.dataset.index;
+          const instructionsElement = document.getElementById(`instructions-${index}`);
+          instructionsElement.classList.toggle('expanded');
+          
+          const icon = this.querySelector('i');
+          if (instructionsElement.classList.contains('expanded')) {
+            icon.classList.remove('fa-chevron-down');
+            icon.classList.add('fa-chevron-up');
+          } else {
+            icon.classList.remove('fa-chevron-up');
+            icon.classList.add('fa-chevron-down');
+          }
+        });
+      });
+      
+      // Hide loading overlay and show routine section
+      loadingOverlay.style.display = 'none';
+      hideAllSections();
+      routineSection.classList.add('active');
+    }
+
+    // Navigation
+    backToForm.addEventListener('click', function() {
+      hideAllSections();
+      formSection.classList.add('active');
+    });
+
+    backToRoutine.addEventListener('click', function() {
+      hideAllSections();
+      routineSection.classList.add('active');
+    });
+
+    // Sidebar
+    menuButton.addEventListener('click', function() {
+      routinesSidebar.classList.add('open');
+      sidebarBackdrop.classList.add('open');
+    });
+
+    sidebarBackdrop.addEventListener('click', function() {
+      routinesSidebar.classList.remove('open');
+      sidebarBackdrop.classList.remove('open');
+    });
+
+    // Save Routine
+    saveRoutineBtn.addEventListener('click', function() {
+      saveRoutineModal.classList.add('open');
+      newRoutineName.value = routineName.textContent;
+      newRoutineName.focus();
+    });
+
+    closeSaveModal.addEventListener('click', function() {
+      saveRoutineModal.classList.remove('open');
+    });
+
+    saveRoutineForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (!newRoutineName.value.trim()) {
+        alert('Please enter a name for your routine');
+        return;
+      }
+      
+      // Save routine to localStorage
+      saveRoutine(newRoutineName.value.trim());
+      
+      // Close modal
+      saveRoutineModal.classList.remove('open');
+      
+      // Show confirmation
+      Toastify({
+        text: "Routine saved successfully!",
+        duration: 3000,
+        gravity: "top",
+        position: "center",
+        backgroundColor: "var(--primary-color)",
+        stopOnFocus: true
+      }).showToast();
+    });
+
+    function saveRoutine(name) {
+      // In a real app, we'd save the full routine data
+      // For the prototype, we'll just save basic info
+      const routine = {
+        id: Date.now(),
+        name: name,
+        goal: routineGoal.textContent,
+        intensity: routineIntensity.textContent,
+        duration: routineDuration.textContent,
+        createdAt: new Date().toISOString()
+      };
+      
+      // Get existing routines or initialize empty array
+      const savedRoutines = JSON.parse(localStorage.getItem('brutalFitRoutines')) || [];
+      
+      // Add new routine
+      savedRoutines.push(routine);
+      
+      // Save to localStorage
+      localStorage.setItem('brutalFitRoutines', JSON.stringify(savedRoutines));
+      
+      // Update sidebar list
+      renderSavedRoutines();
+    }
+
+    function renderSavedRoutines() {
+      const savedRoutines = JSON.parse(localStorage.getItem('brutalFitRoutines')) || [];
+      
+      if (savedRoutines.length === 0) {
+        savedRoutinesList.innerHTML = `
+          <div class="empty-state text-center py-8">
+            <i class="fas fa-dumbbell text-4xl mb-3 text-gray-400"></i>
+            <p>No saved routines yet</p>
+          </div>
+        `;
+        return;
+      }
+      
+      savedRoutinesList.innerHTML = '';
+      savedRoutines.forEach(routine => {
+        const routineItem = document.createElement('div');
+        routineItem.className = 'routine-item';
+        routineItem.innerHTML = `
+          <h3 class="text-lg font-bold">${routine.name}</h3>
+          <div class="flex gap-2 mt-1 text-sm">
+            <span>${routine.goal}</span> • 
+            <span>${routine.intensity}</span> • 
+            <span>${routine.duration}</span>
+          </div>
+          <div class="flex justify-end gap-2 mt-2">
+            <button class="delete-routine text-red-600" data-id="${routine.id}">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `;
+        savedRoutinesList.appendChild(routineItem);
+      });
+      
+      // Update routine select in schedule modal
+      routineSelect.innerHTML = '<option value="">Select a saved routine</option>';
+      savedRoutines.forEach(routine => {
+        const option = document.createElement('option');
+        option.value = routine.id;
+        option.textContent = routine.name;
+        routineSelect.appendChild(option);
+      });
+      
+      // Add event listeners for delete buttons
+      document.querySelectorAll('.delete-routine').forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const routineId = parseInt(this.dataset.id);
+          deleteRoutine(routineId);
+        });
+      });
+    }
+
+    function deleteRoutine(routineId) {
+      // Get saved routines
+      const savedRoutines = JSON.parse(localStorage.getItem('brutalFitRoutines')) || [];
+      
+      // Filter out the routine to delete
+      const updatedRoutines = savedRoutines.filter(routine => routine.id !== routineId);
+      
+      // Save updated array
+      localStorage.setItem('brutalFitRoutines', JSON.stringify(updatedRoutines));
+      
+      // Update the UI
+      renderSavedRoutines();
+      
+      // Show confirmation
+      Toastify({
+        text: "Routine deleted",
+        duration: 3000,
+        gravity: "top",
+        position: "center",
+        backgroundColor: "var(--primary-color)",
+        stopOnFocus: true
+      }).showToast();
+    }
+
+    // Schedule Workout
+    scheduleWorkoutBtn.addEventListener('click', function() {
+      hideAllSections();
+      calendarSection.classList.add('active');
+      renderCalendar();
+    });
+
+    closeScheduleModal.addEventListener('click', function() {
+      scheduleModal.classList.remove('open');
+    });
+
+    scheduleForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (!routineSelect.value) {
+        alert('Please select a routine');
+        return;
+      }
+      
+      // Save scheduled workout to localStorage
+      const scheduledWorkout = {
+        date: selectedDate.value,
+        routineId: parseInt(routineSelect.value),
+        reminderTime: document.getElementById('reminderTime').value
+      };
+      
+      const scheduledWorkouts = JSON.parse(localStorage.getItem('brutalFitSchedule')) || [];
+      scheduledWorkouts.push(scheduledWorkout);
+      localStorage.setItem('brutalFitSchedule', JSON.stringify(scheduledWorkouts));
+      
+      // Close modal and update calendar
+      scheduleModal.classList.remove('open');
+      renderCalendar();
+      
+      // Show confirmation
+      Toastify({
+        text: "Workout scheduled!",
+        duration: 3000,
+        gravity: "top",
+        position: "center",
+        backgroundColor: "var(--secondary-color)",
+        stopOnFocus: true
+      }).showToast();
+    });
+
+    // Calendar Functions
+    let currentDate = new Date();
+
+    function renderCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      
+      // Set month name
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      currentMonthElement.textContent = `${monthNames[month]} ${year}`;
+      
+      // Get first day of month and number of days
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      
+      // Get scheduled workouts
+      const scheduledWorkouts = JSON.parse(localStorage.getItem('brutalFitSchedule')) || [];
+      
+      // Clear calendar
+      calendarDays.innerHTML = '';
+      
+      // Add empty cells for days before the first day of the month
+      for (let i = 0; i < firstDay; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'calendar-day bg-gray-100';
+        calendarDays.appendChild(emptyCell);
+      }
+      
+      // Add days of the month
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateString = `${year}-${(month + 1).toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+        const hasWorkout = scheduledWorkouts.some(workout => workout.date === dateString);
+        
+        const dayCell = document.createElement('div');
+        dayCell.className = `calendar-day ${hasWorkout ? 'has-workout' : ''}`;
+        dayCell.innerHTML = `
+          <div class="day-number">${day}</div>
+          ${hasWorkout ? '<div class="text-xs mt-1">Workout</div>' : ''}
+        `;
+        
+        // Add click event to schedule workout
+        dayCell.addEventListener('click', function() {
+          const clickedDate = new Date(year, month, day);
+          const formattedDate = `${year}-${(month + 1).toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+          
+          selectedDate.value = formattedDate;
+          scheduleModal.classList.add('open');
+        });
+        
+        calendarDays.appendChild(dayCell);
+      }
+    }
+
+    prevMonth.addEventListener('click', function() {
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      renderCalendar();
+    });
+
+    nextMonth.addEventListener('click', function() {
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      renderCalendar();
+    });
+
+    // Helper functions
+    function hideAllSections() {
+      formSection.classList.remove('active');
+      routineSection.classList.remove('active');
+      calendarSection.classList.remove('active');
+    }
+
+    // Initialize
+    renderSavedRoutines();
+  </script>
+</body>
+</html>
